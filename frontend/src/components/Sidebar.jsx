@@ -14,7 +14,8 @@ const Sidebar = ({ activeRoom, setActiveRoom }) => {
     // Fetch initial online users
     const fetchOnlineUsers = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/auth/users/online');
+        const API_URL = import.meta.env.VITE_API_URL || 'https://chat-backend-j8fd.onrender.com';
+        const res = await fetch(`${API_URL}/api/auth/users/online`);
         const data = await res.json();
         setOnlineUsers(data);
       } catch (err) {

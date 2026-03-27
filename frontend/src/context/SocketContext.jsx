@@ -19,7 +19,8 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    const newSocket = io('http://localhost:5000');
+    const API_URL = import.meta.env.VITE_API_URL || 'https://chat-backend-j8fd.onrender.com';
+    const newSocket = io(API_URL);
     setSocket(newSocket);
 
     newSocket.on('connect', () => {
